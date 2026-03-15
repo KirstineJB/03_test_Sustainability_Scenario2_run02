@@ -18,6 +18,19 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseDefaultFiles();
+app.UseStaticFiles();
+
+var imagesPath = Path.Combine(app.Environment.ContentRootPath, app.Configuration["Images:Path"] ?? "Data/Images");
+if (Directory.Exists(imagesPath))
+{
+    app.UseStaticFiles(new StaticFileOptions
+    {
+        FileProvider = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(imagesPath),
+        RequestPath = "/images"
+    });
+}
+
 app.UseAuthorization();
 
 app.MapControllers();

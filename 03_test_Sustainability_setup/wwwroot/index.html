@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Gallery</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Image Gallery</h1>
+    </header>
+
+    <main>
+        <div id="loading" class="loading" aria-live="polite">Loading images...</div>
+        <div id="error" class="error" role="alert" hidden></div>
+        <div id="empty" class="empty" hidden>No images found. Add images to the Data/Images folder.</div>
+
+        <div id="gallery" class="gallery" role="list"></div>
+
+        <nav id="pagination" class="pagination" aria-label="Image pagination" hidden>
+            <button id="prev" type="button" disabled>Previous</button>
+            <span id="page-info"></span>
+            <button id="next" type="button" disabled>Next</button>
+        </nav>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
